@@ -9,7 +9,5 @@
         "module": "nodenext",
         "moduleResolution": "nodenext"
     },
-    "files": [
-        "index.js"
-    ]
+    "files": ["index.js"]
 }

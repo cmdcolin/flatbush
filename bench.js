@@ -1,5 +1,4 @@
-
-import Flatbush from './index.js';
+import Flatbush from './index.ts';
 import RBush from 'rbush';
 import rbushKNN from 'rbush-knn';
 
@@ -34,11 +33,7 @@ for (let i = 0; i < K; i++) {
 console.time('flatbush');
 const index = new Flatbush(N, nodeSize);
 for (let i = 0; i < coords.length; i += 4) {
-    index.add(
-        coords[i],
-        coords[i + 1],
-        coords[i + 2],
-        coords[i + 3]);
+    index.add(coords[i], coords[i + 1], coords[i + 2], coords[i + 3]);
 }
 index.finish();
 console.timeEnd('flatbush');
@@ -79,7 +74,7 @@ for (let i = 0; i < coords.length; i += 4) {
         minX: coords[i],
         minY: coords[i + 1],
         maxX: coords[i + 2],
-        maxY: coords[i + 3]
+        maxY: coords[i + 3],
     });
 }
 
@@ -95,7 +90,7 @@ function benchSearchRBush(boxes, name, warmup) {
             minX: boxes[i],
             minY: boxes[i + 1],
             maxX: boxes[i + 2],
-            maxY: boxes[i + 3]
+            maxY: boxes[i + 3],
         });
     }
     const id = `${K} searches ${name}`;

@@ -1,1 +1,1 @@
-export {default} from 'eslint-config-mourner';
+export { default } from 'eslint-config-mourner';
